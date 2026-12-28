@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Светлый Путь — услуги прихода</title>
+  <meta name="description" content="Онлайн‑витрина услуг прихода: крещения, венчания, требы, запись на церковные мероприятия, пожертвования.">
+  <meta name="keywords" content="церковные услуги, требы, крещение, венчание, панихида, пожертвование, приход">
+  <meta name="author" content="Студент">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="/assets/css/style.css" rel="stylesheet">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+</head>
+<body>
+<header class="shadow-sm sticky-top bg-white">
+  <nav class="navbar navbar-expand-lg navbar-light container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="На главную">
+      <img src="/assets/img/logo.svg" alt="Логотип Светлый Путь" width="36" height="36" class="mr-2"/>
+      <span class="brand-name">Светлый&nbsp;Путь</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Переключить навигацию">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Услуги</a></li>
+        <li class="nav-item"><a class="nav-link" href="donations.html">Пожертвования</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">О приходе</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main>
+
+<section class="hero d-flex align-items-center">
+  <div class="container text-center text-md-left">
+    <h1 class="display-4 mb-3">Служим людям. <span class="accent">Онлайн‑запись</span> на церковные услуги</h1>
+    <p class="lead mb-4">Крещение, венчание, молебны, панихиды — оформляйте заявку и выбирайте удобное время.</p>
+    <a href="services.html" class="btn btn-primary btn-lg mr-2">Выбрать услугу</a>
+    <a href="donations.html" class="btn btn-outline-primary btn-lg">Сделать пожертвование</a>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="section-title">Популярные услуги</h2>
+  <div class="row">
+    <article class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <img src="/assets/img/service1.jpg" alt="Крещение" class="card-img-top zoomable">
+        <div class="card-body">
+          <h3 class="h5 card-title">Крещение</h3>
+          <p class="card-text">Таинство крещения для детей и взрослых. Подготовка и индивидуальные консультации.</p>
+          <a href="services.html#baptism" class="stretched-link" aria-label="Подробнее о крещении">Подробнее</a>
+        </div>
+      </div>
+    </article>
+    <article class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <img src="/assets/img/service2.jpg" alt="Венчание" class="card-img-top zoomable rotate-on-hover">
+        <div class="card-body">
+          <h3 class="h5 card-title">Венчание</h3>
+          <p class="card-text">Подготовка к венчанию, бронирование даты, помощь в оформлении документов.</p>
+          <a href="services.html#wedding" class="stretched-link" aria-label="Подробнее о венчании">Подробнее</a>
+        </div>
+      </div>
+    </article>
+    <article class="col-md-4 mb-4">
+      <div class="card h-100 service-card">
+        <img src="/assets/img/service3.jpg" alt="Молебны и требы" class="card-img-top zoomable">
+        <div class="card-body">
+          <h3 class="h5 card-title">Молебны и требы</h3>
+          <p class="card-text">Отправка записок о здравии и упокоении, заказ молебнов и панихид.</p>
+          <a href="services.html#prayers" class="stretched-link">Подробнее</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="bg-light py-5">
+  <div class="container">
+    <h2 class="section-title">Запись онлайн</h2>
+    <form class="needs-validation" novalidate action="javascript:void(0)" aria-describedby="formHelp">
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="name">Ваше имя</label>
+          <input id="name" name="name" type="text" class="form-control" placeholder="Иван Иванов" required minlength="2">
+          <div class="invalid-feedback">Введите имя не короче 2 символов.</div>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" class="form-control" placeholder="name@example.com" required>
+          <div class="invalid-feedback">Введите корректный email.</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="service">Услуга</label>
+          <select id="service" name="service" class="form-control" required>
+            <option value="">Выберите...</option>
+            <option>Крещение</option>
+            <option>Венчание</option>
+            <option>Молебен</option>
+            <option>Панихида</option>
+          </select>
+          <div class="invalid-feedback">Выберите услугу.</div>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="date">Желаемая дата</label>
+          <input id="date" name="date" type="date" class="form-control" required>
+          <div class="invalid-feedback">Выберите дату.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Комментарий</label>
+        <textarea id="message" name="message" rows="4" class="form-control" placeholder="Дополнительные сведения (необязательно)"></textarea>
+      </div>
+      <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" id="agree" required>
+        <label class="form-check-label" for="agree">Согласен(а) с обработкой персональных данных</label>
+        <div class="invalid-feedback">Подтвердите согласие.</div>
+      </div>
+      <button class="btn btn-primary btn-lg">Отправить заявку</button>
+      <small id="formHelp" class="form-text text-muted mt-2">Все поля проверяются с помощью HTML5 и скриптов.</small>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="mt-5 py-4 bg-light">
+  <div class="container d-md-flex justify-content-between align-items-center">
+    <p class="mb-2 mb-md-0 small">© 2025 Приход «Светлый Путь». Все права защищены.</p>
+    <nav aria-label="Социальные сети">
+      <ul class="list-inline mb-0">
+        <li class="list-inline-item"><a class="footer-link" href="#" aria-label="ВКонтакте">VK</a></li>
+        <li class="list-inline-item"><a class="footer-link" href="#" aria-label="Телеграм">TG</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
