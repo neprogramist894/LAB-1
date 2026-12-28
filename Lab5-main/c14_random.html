@@ -1,0 +1,57 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/css/main.css">
+<title>ЛР5 · Вариант 14</title>
+</head>
+<body>
+
+<header>
+  <a class="skip" href="#content">К содержимому</a>
+  <div class="container">
+    <nav aria-label="Главная навигация">
+      <a href="index.html"><strong>ЛР5 — Вариант 14</strong></a>
+      <a href="c1_click_counter.html">1) Счётчик</a>
+      <a href="c3_countdown.html">3) Таймер</a>
+      <a href="c7_slider.html">7) Слайдер</a>
+      <a href="c11_lang_switcher.html">11) Язык</a>
+      <a href="c14_random.html">14) Случайные</a>
+      <a href="c15_show_password.html">15) Пароль</a>
+      <a href="c19_filter.html">19) Фильтр</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="container">
+  <h1>14) Генератор случайных чисел</h1>
+  <div class="card">
+    <div class="grid cols-2">
+      <label>От<input id="min" class="input" type="number" value="1"></label>
+      <label>До<input id="max" class="input" type="number" value="100"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="gen" class="btn primary">Сгенерировать</button>
+      <label class="row"><input id="unique" type="checkbox" style="margin-right:6px"> Без повторов</label>
+      <button id="copy" class="btn">Копировать</button>
+      <button id="clear" class="btn danger">Очистить</button>
+    </div>
+    <hr>
+    <div class="count" id="current">—</div>
+    <p class="small">История:</p>
+    <div id="history" class="small"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="container small">
+    <div>© 2025 ЛР5 «JS-компоненты». Вариант 14</div>
+    <div>vanilla JS • a11y • no libs</div>
+  </div>
+</footer>
+
+<script src="assets/js/random.js"></script>
+</body>
+</html>
