@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛР3 — Вариант 14 · Анимация 23</title>
+  <meta name="description" content="Сцена в овальной капсуле: параллакс-слои, облака, башня с флагом, птицы.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* общий фон как на скриншоте */
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b1020;color:#fff}
+    header{background:#fff}
+    /* центрируем капсулу ниже шапки */
+    .wrap{display:grid;place-items:center;min-height:calc(100vh - 72px);padding:2rem}
+    .capsule{position:relative;width:340px;height:560px;border-radius:180px;background:#ffe8d6;overflow:hidden;
+             box-shadow:0 28px 60px rgba(0,0,0,.5), inset 0 0 0 12px rgba(0,0,0,.08)}
+    /* SKY */
+    .sky{position:absolute;inset:0;background:linear-gradient(#ffe8d6 0%,#ffd4b7 60%,#ffc7a0 100%)}
+    .sun{position:absolute;left:50%;top:96px;width:88px;height:88px;border-radius:50%;
+         background:#ffb26b;transform:translateX(-50%);box-shadow:0 0 80px rgba(255,178,107,.9)}
+    /* RAYS shimmering */
+    .rays{position:absolute;inset:-20% -40%;background:conic-gradient(from 0deg at 50% 10%, rgba(255,255,255,.22) 0 8deg, transparent 8deg 20deg) no-repeat;
+           mix-blend-mode:overlay;animation:rays 8s linear infinite;opacity:.3}
+    @keyframes rays{to{transform:rotate(360deg)}}
+    /* CLOUDS */
+    .cloud{position:absolute;top:130px;width:140px;height:56px;background:#fff;border-radius:50px;filter:blur(.5px);opacity:.95}
+    .cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50px}
+    .cloud::before{width:70px;height:70px;left:16px;top:-26px}
+    .cloud::after{width:90px;height:60px;right:14px;top:-18px}
+    .c1{left:-180px;animation:cloud1 26s linear infinite}
+    .c2{left:-120px;top:170px;transform:scale(.9);animation:cloud2 34s linear infinite reverse}
+    @keyframes cloud1{to{transform:translateX(700px)}}
+    @keyframes cloud2{to{transform:translateX(640px)}}
+
+    /* MOUNTAINS & FOREST LAYERS (parallax) */
+    .mount{position:absolute;left:-60px;right:-60px;border-radius:60% 60% 0 0/100% 100% 0 0;height:220px;bottom:220px}
+    .back{background:#efc4a8;filter:saturate(.9);animation:float 8s ease-in-out infinite}
+    .mid{background:#df9b74;bottom:190px;animation:float 6s ease-in-out infinite reverse}
+    .front{position:absolute;left:-40px;right:-40px;bottom:150px;height:160px;background:linear-gradient(#80351d,#4a170b);
+            clip-path:polygon(0 100%,0 58%,6% 84%,12% 52%,18% 80%,24% 46%,30% 74%,36% 42%,42% 70%,48% 40%,54% 68%,60% 42%,66% 72%,72% 48%,78% 76%,84% 52%,90% 82%,100% 56%,100% 100%)}
+    @keyframes float{50%{transform:translateY(4px) scale(1.02)}}
+
+    /* TOWER */
+    .tower{position:absolute;left:50%;bottom:184px;transform:translateX(-50%);animation:float 5s ease-in-out infinite}
+    .leg{position:absolute;bottom:-86px;width:5px;height:110px;background:#612b15}
+    .l1{left:-22px} .l2{right:-22px}
+    .deck{position:absolute;left:-34px;bottom:-14px;width:68px;height:12px;background:#612b15}
+    .house{position:absolute;left:-30px;bottom:0;width:60px;height:34px;background:#b34c24;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+    .roof{position:absolute;left:-34px;bottom:26px;border-left:34px solid transparent;border-right:34px solid transparent;
+           border-bottom:30px solid #d86837}
+    .flag{position:absolute;left:0;right:0;margin:0 auto;bottom:58px;width:3px;height:36px;background:#612b15}
+    .flag::after{content:'';position:absolute;left:3px;top:0;width:26px;height:14px;background:#ff6b6b;
+                 transform-origin:left center;animation:flag 1.2s ease-in-out infinite}
+    @keyframes flag{50%{transform:skewY(-6deg)}}
+
+    /* BIRDS */
+    .birds{position:absolute;left:-90px;top:150px;width:80px;height:30px;animation:birds 9s linear infinite}
+    @keyframes birds{to{transform:translateX(500px)}}
+    .bird{position:absolute;width:18px;height:10px;left:var(--x);top:var(--y)}
+    .bird::before,.bird::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:2px;background:#2b2d42;transform-origin:left center;animation:flap .5s ease-in-out infinite}
+    .bird::before{transform:translate(-50%,-50%) rotate(30deg)}
+    .bird::after{transform:translate(-50%,-50%) rotate(-30deg)}
+    @keyframes flap{50%{transform:translate(-50%,-50%) rotate(0deg)}}
+
+    .basefade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent, rgba(0,0,0,.4))}
+  </style>
+</head>
+<body>
+<header class="shadow-sm sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-light container">
+    <a class="navbar-brand" href="index.html">ЛР3 · Вариант 14</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="anim4.html">Анимация 4</a></li>
+        <li class="nav-item"><a class="nav-link" href="anim8.html">Анимация 8</a></li>
+        <li class="nav-item"><a class="nav-link" href="anim12.html">Анимация 12</a></li>
+        <li class="nav-item active"><a class="nav-link" href="anim23.html">Анимация 23</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="capsule">
+      <div class="sky"></div>
+      <div class="rays"></div>
+      <div class="sun"></div>
+
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+
+      <div class="mount back"></div>
+      <div class="mount mid"></div>
+      <div class="front"></div>
+
+      <div class="tower">
+        <i class="leg l1"></i><i class="leg l2"></i><i class="deck"></i>
+        <i class="house"></i><i class="roof"></i>
+        <i class="flag"></i>
+      </div>
+
+      <div class="birds">
+        <i class="bird" style="--x:0px; --y:0px"></i>
+        <i class="bird" style="--x:24px; --y:8px; animation-delay:.15s"></i>
+        <i class="bird" style="--x:48px; --y:2px; animation-delay:.3s"></i>
+      </div>
+
+      <div class="basefade"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="py-4 bg-light">
+  <div class="container d-flex justify-content-between">
+    <small class="text-dark">© 2025 ЛР3 «Анимации». Вариант 14.</small>
+    <small class="text-dark">CSS only</small>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

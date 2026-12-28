@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анимация 8 — стрелка/полоса</title>
+  <meta name="description" content="Компонент стрелки: при наведении края сужаются; переключатели имитируют начало/конец — полоса ↔ стрелка и изменение прозрачности.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<header class="shadow-sm sticky-top bg-white">
+  <nav class="navbar navbar-expand-lg navbar-light container">
+    <a class="navbar-brand" href="index.html">ЛР3 · Вариант 14</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="anim4.html">Анимация 4</a></li>
+        <li class="nav-item"><a class="nav-link" href="anim8.html">Анимация 8</a></li>
+        <li class="nav-item"><a class="nav-link" href="anim12.html">Анимация 12</a></li>
+        <li class="nav-item"><a class="nav-link" href="anim23.html">Анимация 23</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main class="py-5">
+<div class="container">
+
+<h1 class="mb-4">Анимация 8</h1>
+<p class="note">Наведи на стрелку — края сужаются. Переключатели ниже имитируют «начало» и «конец» перелистывания.</p>
+
+<div class="stage mb-3" style="height:240px">
+  <div class="arrow-control">
+    <span class="bar"></span>
+    <span class="chev right"></span>
+  </div>
+</div>
+
+<div class="d-flex align-items-center mb-2">
+  <label class="mr-3"><input type="radio" name="s" checked onclick="setState('normal')"> Нормально</label>
+  <label class="mr-3"><input type="radio" name="s" onclick="setState('start')"> Начало</label>
+  <label><input type="radio" name="s" onclick="setState('end')"> Конец</label>
+</div>
+<p class="note">Начало: полоса → стрелка, opacity 0.5 → 1. Конец: стрелка → полоса, opacity 1 → 0.5.</p>
+
+<style>
+.arrow-control{position:relative;display:block;width:360px;height:56px}
+.arrow-control .bar,
+.arrow-control .chev{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);transition:all .45s cubic-bezier(.2,.7,.2,1)}
+.arrow-control .bar{height:14px;border-radius:7px;background:#e9ecef;box-shadow:inset 0 0 0 2px #0d6efd}
+.arrow-control .chev{margin:0 auto;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:24px solid #0d6efd;opacity:.8;transform:translate(-60px,-50%)}
+
+/* Hover: edges squeeze */
+.stage:hover .bar{clip-path:polygon(10% 0, 90% 0, 90% 100%, 10% 100%)}
+.stage:hover .chev{transform:translate(20px,-50%);}
+
+/* States via body data-attr */
+body[data-state="start"] .arrow-control .bar{background:#dbeafe}
+body[data-state="start"] .arrow-control .chev{opacity:1;transform:translate(40px,-50%)}
+
+body[data-state="end"] .arrow-control .chev{opacity:.5;transform:translate(-80px,-50%)}
+body[data-state="end"] .arrow-control .bar{clip-path:none}
+</style>
+
+<script>
+function setState(s){ document.body.setAttribute('data-state', s); }
+</script>
+
+</div>
+</main>
+<footer class="mt-5 py-4 bg-light">
+  <div class="container d-flex justify-content-between">
+    <small>© 2025 ЛР3 «Анимации». Вариант 14.</small>
+    <small>CSS only</small>
+  </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
